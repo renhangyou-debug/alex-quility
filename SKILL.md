@@ -24,8 +24,8 @@ description: >
 2. 建立第一性基准：确认根本目的、基准事实、硬约束、预期作用机制和待验证前提。
 3. 偏差检查：检查产出是否偏离边界和第一性基准。
 4. 输出过滤：检查事实、证据、逻辑、表达、可执行性和编造风险。
-5. 压力测试：检查不利但正常的现实条件下是否仍然成立。
-6. 对抗性测试：检查主动反驳、误用、博弈、攻击和强反例下是否站得住。
+5. 压力测试：先判断是否适用；适用时，检查内容是否过度依赖理想使用条件。
+6. 对抗性测试：先判断是否适用；文章默认不触发，其他项目按主动反驳、误用、博弈、攻击和强反例风险判断。
 7. 反馈回路：分发失败原因，生成修改任务，并保护已经通过的内容。
 8. 最终交付质量门：交付前最后放行检查；未通过就不输出最终交付版。
 
@@ -34,12 +34,12 @@ description: >
 先读本主文件，再按任务类型只读必要模块。不要一次性加载所有模块。
 
 - 任何 `alex-quality` 启动：必须先读 `references/01-input-management.md`，做轻量准入确认，并请用户确认下一步将读取的模块。
-- 完整质量门：用户确认边界后，依次读取 `references/02-first-principles-baseline.md`、`references/03-drift-check.md`、`references/04-output-filter.md`、`references/05-pressure-test.md`、`references/06-adversarial-test.md`、`references/07-feedback-loop.md`、`references/08-final-quality-gate.md`。
+- 完整质量门：用户确认边界后，依次读取 `references/02-first-principles-baseline.md`、`references/03-drift-check.md`、`references/04-output-filter.md`、`references/05-pressure-test.md`、`references/06-adversarial-test.md`、`references/07-feedback-loop.md`、`references/08-final-quality-gate.md`。压力测试和对抗性测试都先判断适用性；不适用时记录理由，不强行测试。文章默认不触发对抗性测试。
 - 第一性单点检查：读 `references/01-input-management.md` 和 `references/02-first-principles-baseline.md`。
 - 偏差检查：读 `references/01-input-management.md` 和 `references/03-drift-check.md`；只有用户要求第一性回看，或偏差涉及根本目的、基准事实、硬约束、预期作用机制时，才读 `references/02-first-principles-baseline.md`。
 - 输出质量或幻觉检查：读 `references/01-input-management.md` 和 `references/04-output-filter.md`；只有用户要求第一性回看，或结论依赖未确认前提时，才读 `references/02-first-principles-baseline.md`。
 - 压力测试：读 `references/01-input-management.md` 和 `references/05-pressure-test.md`；只有用户要求第一性回看，或压力失败需要追溯根因时，才读 `references/02-first-principles-baseline.md`。
-- 对抗性测试：读 `references/01-input-management.md` 和 `references/06-adversarial-test.md`；只有用户要求第一性回看，或强反例击穿核心机制时，才读 `references/02-first-principles-baseline.md`。
+- 对抗性测试：用户明确要求或已经确认启用后，读 `references/01-input-management.md` 和 `references/06-adversarial-test.md`；只有用户要求第一性回看，或强反例击穿核心机制时，才读 `references/02-first-principles-baseline.md`。
 - 发现失败需要回滚修正：读 `references/07-feedback-loop.md`。
 - 准备输出最终交付版：必须读 `references/08-final-quality-gate.md`。
 
